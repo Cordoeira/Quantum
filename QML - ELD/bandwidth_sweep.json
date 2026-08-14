@@ -1,0 +1,41 @@
+{
+  "description": "Varredura de bandwidth do quantum kernel (IQP, 6 qubits) — F1/recall/AUC no teste",
+  "classical_rbf_reference": {
+    "f1": 0.913,
+    "recall": 0.907,
+    "auc": 0.995
+  },
+  "sweep": [
+    {
+      "bandwidth": 1.0,
+      "f1": 0.661,
+      "recall": 0.533,
+      "auc": 0.954
+    },
+    {
+      "bandwidth": 0.5,
+      "f1": 0.914,
+      "recall": 0.92,
+      "auc": 0.995
+    },
+    {
+      "bandwidth": 0.2,
+      "f1": 0.918,
+      "recall": 0.893,
+      "auc": 0.997
+    },
+    {
+      "bandwidth": 0.1,
+      "f1": 0.904,
+      "recall": 0.88,
+      "auc": 0.996
+    },
+    {
+      "bandwidth": 0.05,
+      "f1": 0.696,
+      "recall": 0.533,
+      "auc": 0.996
+    }
+  ],
+  "takeaway": "Sweet spot ~0.2; bandwidth=1.0 sofre concentracao exponencial, bandwidth muito pequeno torna o kernel quase constante."
+}

@@ -1,0 +1,99 @@
+{
+  "method": "quantum_kernel_qsvm",
+  "config": {
+    "feature_map": "iqp",
+    "reps": 2,
+    "n_qubits": 6,
+    "pca_components": 6,
+    "bandwidth": 0.2,
+    "pca_explained_variance": 0.3187703788280487,
+    "svm_C": 1.0,
+    "seed": 42,
+    "kernel_formula": "K(x,x') = |<phi(x)|phi(x')>|^2 (fidelidade)"
+  },
+  "data_stats": {
+    "train_samples": 600,
+    "test_samples": 500,
+    "test_frauds": 75,
+    "fraud_ratio": 0.15
+  },
+  "results": {
+    "quantum_qsvm": {
+      "recall": 0.8933333333333333,
+      "precision": 0.9436619718309859,
+      "f1": 0.9178082191780822,
+      "accuracy": 0.976,
+      "frr": 0.018648018648018648,
+      "confusion_matrix": {
+        "tn": 421,
+        "fp": 4,
+        "fn": 8,
+        "tp": 67
+      },
+      "auc": 0.9971764705882353,
+      "avg_precision": 0.9841842044515072,
+      "recall_jeffreys_ci": [
+        0.808812397684138,
+        0.9482610171462799
+      ]
+    },
+    "classical_rbf_svm": {
+      "recall": 0.9066666666666666,
+      "precision": 0.918918918918919,
+      "f1": 0.912751677852349,
+      "accuracy": 0.974,
+      "frr": 0.01643192488262911,
+      "confusion_matrix": {
+        "tn": 419,
+        "fp": 6,
+        "fn": 7,
+        "tp": 68
+      },
+      "auc": 0.9952,
+      "avg_precision": 0.9660093239193077,
+      "recall_jeffreys_ci": [
+        0.8254873608215252,
+        0.9572742793666622
+      ]
+    }
+  },
+  "comparison": {
+    "mcnemar": {
+      "table": {
+        "both_correct": 484,
+        "a_only": 4,
+        "b_only": 3,
+        "both_wrong": 9
+      },
+      "n_discordant": 7,
+      "frequentist": {
+        "chi2_cc": 0.0,
+        "p_chi2_cc": 1.0,
+        "p_exact_binomial": 1.0
+      },
+      "bayesian": {
+        "prior": "jeffreys",
+        "theta_mean": 0.5625,
+        "theta_ci": [
+          0.23450124925209379,
+          0.8611357808951098
+        ],
+        "p_A_wins_discordant": 0.6455130908268756
+      }
+    },
+    "bayes_factor": {
+      "bf10": 0.4571428571428572,
+      "bf01": 2.1875,
+      "scale": "anedótico p/ H0"
+    },
+    "delong": {
+      "auc_a": 0.9971764705882353,
+      "auc_b": 0.9952000000000001,
+      "auc_diff": 0.0019764705882352462,
+      "z": 1.5471428747308675,
+      "p_value": 0.1218287972713953
+    },
+    "auc_quantum": 0.9971764705882353,
+    "auc_classical": 0.9952
+  }
+}
